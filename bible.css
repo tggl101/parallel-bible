@@ -272,3 +272,5 @@ html{scrollbar-gutter:stable}
 .about .aweb{margin-top:24px}
 .about .alinks{margin-top:24px;line-height:1.7}
 .about a{color:var(--info);text-underline-offset:3px}
+/* dictionary: a line between entries, none after the last */
+#dict .de:not(:has(~ .de)){border-bottom:0}
