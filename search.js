@@ -17,11 +17,17 @@ let HE = null;                  // cached letter keys of every row
 
 // ---- where to search: the whole Bible, a testament, a section or one book ----
 const idx = id => BOOKS.findIndex(b => b.id === id);
+// the Hebrew Bible's three parts (Torah, Prophets, Writings), and the New Testament's four
+const span = (a, b) => BOOKS.slice(idx(a), idx(b) + 1).map(x => x.id);
 const SECTIONS = [
-  ['law', 'Law', 'Gen', 'Deut'], ['hist', 'History', 'Josh', 'Esth'], ['wis', 'Poetry and Wisdom', 'Job', 'Song'],
-  ['major', 'Major Prophets', 'Isa', 'Dan'], ['minor', 'Minor Prophets', 'Hos', 'Mal'], ['gosp', 'Gospels', 'Matt', 'John'],
-  ['paul', 'Paul’s Letters', 'Rom', 'Phlm'], ['letters', 'General Letters', 'Heb', 'Jude']
-].map(([v, label, a, b]) => ({v, label, a: idx(a), b: idx(b)}));
+  ['torah', 'Torah', span('Gen', 'Deut')],
+  ['prophets', 'Prophets', [...span('Josh', 'Judg'), ...span('1Sam', '2Kgs'), 'Isa', 'Jer', 'Ezek', ...span('Hos', 'Mal')]],
+  ['writings', 'Writings', ['Ps', 'Prov', 'Job', 'Song', 'Ruth', 'Lam', 'Eccl', 'Esth', 'Dan', 'Ezra', 'Neh', '1Chr', '2Chr']],
+  ['gosp', 'Gospels', span('Matt', 'John')],
+  ['apostles', 'Apostles', ['Acts']],
+  ['epistles', 'Epistles', span('Rom', 'Jude')],
+  ['prophetic', 'Prophetic', ['Rev']]
+].map(([v, label, ids]) => ({v, label, books: new Set(ids.map(idx))}));
 scope.innerHTML = '<option value="all">Whole Bible</option><option value="ot">Old Testament</option><option value="nt">New Testament</option>' +
   '<optgroup label="Sections">' + SECTIONS.map(x => `<option value="${x.v}">${x.label}</option>`).join('') + '</optgroup>' +
   ['ot', 'nt'].map(t => `<optgroup label="${t === 'ot' ? 'Old Testament' : 'New Testament'} books">` +
@@ -29,7 +35,7 @@ scope.innerHTML = '<option value="all">Whole Bible</option><option value="ot">Ol
 const inScope = (bi, where) => {
   if (where === 'all') return true;
   if (where === 'ot' || where === 'nt') return BOOKS[bi].t === where;
-  const sec = SECTIONS.find(x => x.v === where); if (sec) return bi >= sec.a && bi <= sec.b;
+  const sec = SECTIONS.find(x => x.v === where); if (sec) return sec.books.has(bi);
   return BOOKS[bi].id === where;
 };
 const scopeName = where => scope.querySelector(`option[value="${CSS.escape(where)}"]`)?.textContent || 'Whole Bible';
