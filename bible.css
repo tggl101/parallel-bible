@@ -278,3 +278,5 @@ html{scrollbar-gutter:stable}
 .msg.warn::before{content:"⚠\FE0E";color:var(--warn);font-weight:700;margin-inline-end:8px}
 /* error messages start with a red circle and "!" */
 .msg.err::before{content:"!";display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;border-radius:50%;background:var(--err);color:var(--bg);font-weight:700;font-size:.9em;line-height:1;vertical-align:.05em;margin-inline-end:8px}
+/* a warning in place of the results count is ordinary text, like the other warnings */
+#res .count.msg{font-weight:400}

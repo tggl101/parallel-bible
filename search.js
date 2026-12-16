@@ -79,7 +79,12 @@ async function run(text, where, push) {
   for (const i of hits) per.set(SX[i][0], (per.get(SX[i][0]) || 0) + 1);
   const heads = terms.filter(t => t.k === 's').map(strongHead).join('');
   const books = [...per].map(([bi, n]) => `<a href="#b${bi}" data-b="${bi}">${esc(BOOKS[bi].en)} <span>${n}</span></a>`).join('');
-  res.innerHTML = `${heads}<p class="count${hits.length ? '' : ' msg warn'}">${hits.length ? `${hits.length.toLocaleString('en')} verse${hits.length === 1 ? '' : 's'}` : 'No verses found.'}</p>` +
+  // nothing found: say what was searched for, and what to try instead
+  const tips = ['Check the spelling'];
+  if (/^[A-Za-z]+$/.test(text)) tips.push(`try <i>${esc(text)}*</i> to find words that start with it`);
+  if (where !== 'all') tips.push('search the Whole Bible');
+  const none = `No verses found for “${esc(text.replace(/^"(.*)"$/, '$1'))}”. ${tips.join(tips.length > 2 ? ', ' : ', or ').replace(/, (?=[^,]*$)/, tips.length > 2 ? ', or ' : ', ')}.`;
+  res.innerHTML = `${heads}<p class="count${hits.length ? '' : ' msg warn'}">${hits.length ? `${hits.length.toLocaleString('en')} verse${hits.length === 1 ? '' : 's'}` : none}</p>` +
     (per.size > 1 ? `<nav class="perbook">${books}</nav>` : '') + '<div id="list"></div>';
   shown = 0; more();
 }
