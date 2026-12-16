@@ -201,7 +201,6 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .msg.err{border-left-color:var(--err);background:var(--errbg)}
 /* Help page */
 .top .hbtn{padding-left:16px;background-image:none}
-.top .sbtn[aria-current=page]{background-color:var(--fill);border-color:var(--line2x);box-shadow:none}
 .help{line-height:1.6}
 .help h1{margin:40px 0 8px;font-size:42px;line-height:1.1;font-weight:600}
 .help .lead{color:var(--mute);margin:0 0 24px}
