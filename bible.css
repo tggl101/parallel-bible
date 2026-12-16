@@ -230,3 +230,10 @@ input,textarea{-webkit-user-select:text;user-select:text}
 kbd{font:15px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border:1px solid var(--line2x);border-bottom-width:2px;border-radius:3px;background:var(--soft)}
 @media(max-width:640px){.ex td:first-child{white-space:normal}.help h1{font-size:34px}}
 .hhelp{display:inline-flex;align-items:center;height:40px;padding:0 12px;margin-inline-start:8px;color:var(--ink);text-underline-offset:3px;font:18px var(--ui)}
+/* Back to top */
+#totop{position:fixed;right:max(16px,4vw);bottom:24px;z-index:6;width:48px;height:48px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.12);cursor:pointer}
+#totop:hover{background:var(--hov);border-color:var(--line2x)}
+#totop:active{transform:translateY(1px)}
+#totop:focus-visible{outline:2px solid var(--mark);outline-offset:2px}
+#totop[hidden],#dict:not([hidden])~#totop{display:none}
+@media print{#totop{display:none}}
