@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help · Parallel Bible</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161616"><link rel="icon" type="image/png" href="icons/icon-192.png?v=129"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=129">
+<link rel="stylesheet" href="bible.css?v=129"></head>
+<body class="helppage">
+<header class="top"><a class="home" href="index.html"><img src="icons/logo.png?v=129" alt="" width="40" height="40">Parallel Bible</a><a class="sbtn" href="search.html">Search</a><a class="sbtn hbtn" href="help.html" aria-current="page">Help</a><button id="inst" hidden>Install app</button></header>
+<p id="instnote" hidden>To install, open the Parallel Bible folder and double-click <b>Start Parallel Bible.cmd</b>. The Bible opens in your browser from your own computer, and this button then installs it.</p>
+<main class="help">
+<h1>How to use the Parallel Bible</h1>
+<p class="lead">The Hebrew Bible and the King James Version, side by side, verse by verse. Everything below works with a tap on a phone or tablet, or a click with a mouse.</p>
+
+<nav class="toc" aria-label="Contents">
+<a href="#find">Find your place</a>
+<a href="#read">Read the two columns</a>
+<a href="#word">Look up a word</a>
+<a href="#notes">Margin notes</a>
+<a href="#copy">Copy a verse</a>
+<a href="#search">Search</a>
+<a href="#display">Display options</a>
+<a href="#install">Install and use offline</a>
+<a href="#keys">Keyboard</a>
+<a href="#texts">About the texts</a>
+</nav>
+
+<section id="find">
+<h2>Find your place</h2>
+<ul>
+<li><b>Choose a book</b> on the <a href="index.html">home page</a>: the Old Testament on one side, the New Testament on the other, each with its English and Hebrew name.</li>
+<li><b>Choose a chapter</b> from the row of numbers at the top of the book, or from the <b>Chapter</b> menu in the bar at the top of the screen.</li>
+<li><b>Go to another book</b> with the <b>Book</b> menu in the top bar, or with the buttons at the end of each book (<i>← Previous</i> and <i>Next →</i>).</li>
+<li>The top bar stays at the top while you scroll, and its Chapter menu follows the chapter you are reading.</li>
+<li><b>Parallel Bible</b> (top left) takes you back to the home page.</li>
+</ul>
+</section>
+
+<section id="read">
+<h2>Read the two columns</h2>
+<p>Each row is one verse: the Hebrew on the left, the English on the right. On a narrow phone screen the Hebrew comes first and the English below it.</p>
+<dl>
+<dt>Verse and chapter numbers</dt>
+<dd>The English uses ordinary numbers (1, 2, 3); the Hebrew uses Hebrew numerals, as a printed Tanakh does (<span lang="he" dir="rtl">א</span>, <span lang="he" dir="rtl">ב</span>, <span lang="he" dir="rtl">ג</span>; chapter 32 is <span lang="he" dir="rtl">לב</span>).</dd>
+<dt>Different verse numbering</dt>
+<dd>In some places, many of them in the Psalms, the Hebrew Bible numbers its chapters and verses differently from the KJV. The Hebrew keeps its own numbers, shown beside the text, so you can find the same verse in a Hebrew Bible.</dd>
+<dt><i>Words in italics</i></dt>
+<dd>In the KJV, words in italics are not in the original language: the translators added them to make the English read clearly, as in “darkness <i>was</i> upon the face of the deep”.</dd>
+<dt>A word in [brackets] in the Hebrew</dt>
+<dd>Where the traditional reading differs from the written text, the written form (<i>ketiv</i>) is in the line and the form that is read aloud (<i>qere</i>) follows it in brackets.</dd>
+<dt><span class="fnx">a</span> Small blue letters</dt>
+<dd>The KJV translators’ notes from the margin: see <a href="#notes">Margin notes</a>.</dd>
+<dt>“This verse is not in the Masoretic text.”</dt>
+<dd>A few KJV verses have no matching verse in the Hebrew, so the Hebrew side is left empty.</dd>
+<dt>Light and dark</dt>
+<dd>The colours follow your device: a light page by day, a dark page if your phone or computer is set to dark mode.</dd>
+</dl>
+</section>
+
+<section id="word">
+<h2>Look up a word</h2>
+<p><b>Tap any word</b>, in either column. A dictionary panel opens at the bottom of the screen with:</p>
+<ul>
+<li><b>The word</b> you tapped and, for the Hebrew Old Testament, <b>its grammar</b>: for example “verb, Qal, perfect, 3rd person, masculine, singular”, or “and (וְ prefix) + noun”.</li>
+<li><b>The dictionary entry</b> (Strong’s): the word in its dictionary form, how to say it, its <b>meaning</b>, where it comes from (<b>origin</b>) and every way the <b>KJV translates it</b>.</li>
+<li><b>Full entry</b>: tap it to open the complete article from a scholarly lexicon (Brown-Driver-Briggs for Hebrew, Abbott-Smith for Greek). If you leave it open, it stays open for the next word.</li>
+</ul>
+<p>The <b>matching word in the other column is underlined</b>, so tapping “light” shows you <span lang="he" dir="rtl">אוֹר</span>, and the other way round.</p>
+<p>Numbers such as <b>H216</b> inside an entry are links to other dictionary entries; <b>← Back</b> returns to the word before. Verse references inside a full entry take you to that verse.</p>
+<p><b>To close the panel</b>, tap <b>✕</b>, press <kbd>Esc</kbd>, or tap anywhere on the page outside it.</p>
+<p class="tip"><b>New Testament Hebrew:</b> the Delitzsch translation has no word-by-word tagging, so the dictionary finds the word by its spelling and shows the most likely meaning first. A few words, such as names the Old Testament never uses, show the Greek word of the same verse instead.</p>
+
+<div class="try">
+<p class="trylabel">Try it: tap a word</p>
+<div class="v"><div class="he" lang="he" dir="rtl"><sup>א</sup><w s="H7225" m="HR/Ncfsa">בְּרֵאשִׁ֖ית</w> <w s="H1254" m="HVqp3ms">בָּרָ֣א</w> <w s="H430" m="HNcmpa">אֱלֹהִ֑ים</w> <w s="H853" m="HTo">אֵ֥ת</w> <w s="H8064" m="HTd/Ncmpa">הַשָּׁמַ֖יִם</w> <w s="H853" m="HC/To">וְאֵ֥ת</w> <w s="H776" m="HTd/Ncbsa">הָאָֽרֶץ</w>׃</div><div class="en"><sup>1</sup><w s="H7225">In the beginning</w> <w s="H430">God</w> <w s="H853 H1254">created</w> <w s="H8064">the heaven</w> <w s="H853">and</w> <w s="H776">the earth</w>.</div></div>
+<p class="tryref">Genesis 1:1</p>
+</div>
+</section>
+
+<section id="notes">
+<h2>Margin notes</h2>
+<p>A small blue letter after a word (<span class="fnx">a</span>, <span class="fnx">b</span>…) marks a note from the margin of the KJV: often the literal Hebrew or Greek, or another way to translate it. <b>Hover</b> over the letter with a mouse, or <b>tap</b> it, to read the note. Tap anywhere else to close it.</p>
+</section>
+
+<section id="copy">
+<h2>Copy a verse</h2>
+<p><b>Tap a verse number.</b></p>
+<ul>
+<li>The <b>English number</b> (1, 2, 3) offers <b>Copy English</b>.</li>
+<li>The <b>Hebrew number</b> (<span lang="he" dir="rtl">א</span>, <span lang="he" dir="rtl">ב</span>, <span lang="he" dir="rtl">ג</span>) offers <b>Copy Hebrew</b>.</li>
+</ul>
+<p>The verse is copied with its reference on the first line, ready to paste into a message or a document. Verse numbers and note letters are left out, and the Hebrew is copied with the vowel and cantillation marks you have chosen under <a href="#display">Display</a>:</p>
+<div class="sample"><pre>Genesis 1:1
+In the beginning God created the heaven and the earth.</pre><pre lang="he" dir="rtl">בְּרֵאשִׁית א:א
+בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ׃</pre></div>
+<p>To copy several verses at once, select the text with your finger or mouse and copy it as usual.</p>
+</section>
+
+<section id="search">
+<h2>Search</h2>
+<p>Tap <b>Search</b> in the top bar. Type one or more words and choose the <b>Whole Bible</b>, the <b>Old Testament</b> or the <b>New Testament</b>.</p>
+<table class="ex">
+<thead><tr><th>Type</th><th>Finds</th></tr></thead>
+<tbody>
+<tr><td><i>light</i></td><td>verses with the word “light”</td></tr>
+<tr><td><i>love*</i></td><td>every word starting with “love”: love, loved, lovest, loving…</td></tr>
+<tr><td><i>"in the beginning"</i></td><td>the exact phrase, in quotation marks</td></tr>
+<tr><td><i>faith hope</i></td><td>verses with <b>all</b> of the words, anywhere in the verse</td></tr>
+<tr><td><span lang="he" dir="rtl">אור</span> or <span lang="he" dir="rtl">אוֹר</span></td><td>the Hebrew letters, with or without vowels, also inside longer words (<span lang="he" dir="rtl">הָאוֹר</span>, <span lang="he" dir="rtl">וַיְהִי־אוֹר</span>). In words of five letters or more, ו and י are optional, so <span lang="he" dir="rtl">ירושלים</span> also finds <span lang="he" dir="rtl">ירושלם</span>.</td></tr>
+<tr><td><i>H216</i> or <i>G25</i></td><td>every verse with that Strong’s number: one Hebrew (H) or Greek (G) word, however the KJV translates it. Its dictionary entry is shown above the results.</td></tr>
+</tbody>
+</table>
+<ul>
+<li>The results show how many verses were found and, under that, <b>a button for each book</b> with its count: tap one to jump to that book’s verses.</li>
+<li>The first 100 verses are shown; <b>Show more</b> at the bottom adds the next 100.</li>
+<li><b>Tap a reference</b> (such as <i>Genesis 1:3</i>) to open the verse in its chapter. The words you searched for are marked for a few seconds, in both columns.</li>
+<li>To find a Strong’s number, tap a word while reading: the number is in its dictionary entry, next to “Strong’s”.</li>
+<li>Search works offline too, once the app has been saved for offline use.</li>
+</ul>
+</section>
+
+<section id="display">
+<h2>Display options</h2>
+<p>While reading a book, tap <b>Display</b> in the top bar:</p>
+<dl>
+<dt>Hebrew marks</dt>
+<dd><b>Vowels and cantillation</b> shows the full text, with the accents used for chanting. <b>Vowels only</b> removes the accents. <b>Letters only</b> shows the bare consonants, as in a Torah scroll or modern Hebrew.</dd>
+<dt>Text size</dt>
+<dd>Drag the slider to make the Bible text larger or smaller (18 to 30 pixels).</dd>
+</dl>
+<p>Your choices are remembered on this device for every book. The search page also opens its Book and Chapter menus at the place you last read.</p>
+</section>
+
+<section id="install">
+<h2>Install and use offline</h2>
+<p>The first time you open the Parallel Bible, it saves the whole Bible, the dictionaries and the search on your device in the background (about 60 MB). After that it opens and works without an internet connection.</p>
+<dl>
+<dt>Computer (Chrome or Edge), Android phone</dt>
+<dd>Tap the <b>Install app</b> button in the top bar, or <b>Install</b> in the browser’s menu. The Parallel Bible then opens in its own window, from an icon like any other app.</dd>
+<dt>iPhone and iPad</dt>
+<dd>Open the site in Safari, tap the <b>Share</b> button, then <b>Add to Home Screen</b>.</dd>
+<dt>Updates</dt>
+<dd>When a new version is published, it is downloaded the next time you open the app with an internet connection, and is used from then on.</dd>
+</dl>
+</section>
+
+<section id="keys">
+<h2>Keyboard</h2>
+<table class="ex">
+<tbody>
+<tr><td><kbd>Tab</kbd></td><td>moves between menus, buttons, verse numbers and note letters</td></tr>
+<tr><td><kbd>Enter</kbd> or <kbd>Space</kbd></td><td>on a verse number: opens Copy; on a note letter: shows the note</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>closes the dictionary, a note or the Copy menu</td></tr>
+</tbody>
+</table>
+<p>To print a chapter, use your browser’s Print command: the top bar and buttons are left off the page.</p>
+</section>
+
+<section id="texts">
+<h2>About the texts</h2>
+<p><b>Hebrew Old Testament:</b> the Westminster Leningrad Codex, tagged word by word in the Open Scriptures Hebrew Bible. <b>Hebrew New Testament:</b> Franz Delitzsch’s translation, with vowels. <b>English:</b> the King James Version, 1769 text. <b>Dictionaries:</b> Strong’s Hebrew and Greek dictionaries, the Brown-Driver-Briggs Hebrew lexicon and Abbott-Smith’s Greek lexicon. Full details and credits are at the bottom of the <a href="index.html">home page</a>.</p>
+</section>
+</main>
+<aside id="dict" hidden aria-live="polite"></aside>
+<script src="books.js"></script><script src="app.js?v=129"></script><script src="dict.js?v=129"></script>
+</body></html>
