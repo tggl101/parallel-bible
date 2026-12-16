@@ -276,3 +276,5 @@ html{scrollbar-gutter:stable}
 #dict .de:not(:has(~ .de)){border-bottom:0}
 /* warning messages start with a warning sign */
 .msg.warn::before{content:"⚠\FE0E";color:var(--warn);font-weight:700;margin-inline-end:8px}
+/* error messages start with a red circle and "!" */
+.msg.err::before{content:"!";display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;border-radius:50%;background:var(--err);color:var(--bg);font-weight:700;font-size:.9em;line-height:1;vertical-align:.05em;margin-inline-end:8px}
