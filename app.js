@@ -44,9 +44,10 @@ btn.id = 'totop'; btn.type = 'button'; btn.hidden = true;
 btn.setAttribute('aria-label', 'Back to top'); btn.title = 'Back to top';
 btn.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 document.body.appendChild(btn);
-let tick = 0;
-const update = () => { tick = 0; btn.hidden = scrollY < innerHeight; };
-addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(update); }, {passive: true});
+// scroll events already come at most once a frame, and this check is tiny
+const update = () => { btn.hidden = scrollY < innerHeight; };
+addEventListener('scroll', update, {passive: true});
+addEventListener('resize', update);
 update();
 btn.addEventListener('click', () => {
   scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
