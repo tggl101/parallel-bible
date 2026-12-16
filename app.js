@@ -55,3 +55,23 @@ btn.addEventListener('click', () => {
   document.querySelector('.home')?.focus({preventScroll: true});
 });
 }
+{
+// Back button for the installed app: its window has no browser toolbar, so there is no back
+// arrow. Shown only there (not in a browser tab, which has its own, and not on Android, whose
+// phones have a system back button), and only when there is a page to go back to.
+const top = document.querySelector('.top');
+const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const android = /Android/i.test(navigator.userAgent);
+if (top && installed && !android) {
+  const btn = document.createElement('button');
+  btn.id = 'back'; btn.type = 'button';
+  btn.setAttribute('aria-label', 'Back'); btn.title = 'Back (Alt + ←)';
+  btn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19 12H5M11.5 5.5 5 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span>';
+  // Chrome and Edge know exactly whether there is a page behind this one; others: any history at all
+  const canGoBack = () => self.navigation && 'canGoBack' in navigation ? navigation.canGoBack : history.length > 1;
+  const sync = () => { btn.hidden = !canGoBack(); };
+  btn.addEventListener('click', () => history.back());
+  top.prepend(btn); sync();
+  addEventListener('hashchange', sync); addEventListener('popstate', sync); addEventListener('pageshow', sync);
+}
+}
