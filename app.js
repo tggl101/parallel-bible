@@ -92,3 +92,5 @@ if (bk && cp && !bk.options.length && typeof BOOKS !== 'undefined') {
   cp.addEventListener('change', () => { location.href = BOOKS[i].file + '#c' + cp.value; });
 }
 }
+// everything is in place: show the page (see .wait in bible.css)
+document.documentElement.classList.remove('wait');

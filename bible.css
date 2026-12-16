@@ -305,3 +305,7 @@ details.sfhelp{border:1px solid var(--line);border-radius:3px;background:var(--s
 /* a typed quotation mark in an example: the same upright mark in English and Hebrew */
 .q{font-family:var(--ef);font-style:normal}
 .sfhelp dd :is(i,[lang=he]){white-space:nowrap}
+/* a page stays hidden until its scripts have finished (menus, Hebrew numerals, text size, back
+   button), so it appears once, complete; shown anyway after 4 s if a script fails */
+.wait body{visibility:hidden;animation:pb-show 0s 4s forwards}
+@keyframes pb-show{to{visibility:visible}}
