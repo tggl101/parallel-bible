@@ -202,7 +202,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 /* Help page */
 .top .hbtn{padding-left:16px;background-image:none}
 .top .sbtn[aria-current=page]{background-color:var(--fill);border-color:var(--line2x);box-shadow:none}
-.help{max-width:860px;line-height:1.6}
+.help{line-height:1.6}
 .help h1{margin:40px 0 8px;font-size:42px;line-height:1.1;font-weight:600}
 .help .lead{color:var(--mute);margin:0 0 24px}
 .help h2{margin:48px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--rule);font-size:30px;line-height:1.1;font-weight:600;color:var(--acc)}
@@ -249,3 +249,5 @@ kbd{font:15px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border:1px solid
 .pn a.prev{padding-left:12px}.pn a.next{padding-right:12px}
 .pn{padding-bottom:48px}
 #dict #dclose{display:inline-flex;align-items:center;justify-content:center}
+/* every page keeps the scrollbar space, so short pages (search) line up with long ones */
+html{scrollbar-gutter:stable}
