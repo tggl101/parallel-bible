@@ -76,3 +76,19 @@ if (top && installed && !android) {
   addEventListener('hashchange', sync); addEventListener('popstate', sync); addEventListener('pageshow', sync);
 }
 }
+{
+// Book and Chapter menus on the pages outside the books (search, help, about), opened at the
+// place last read; choosing one goes there. In a book, bible.js fills them instead.
+const bk = document.getElementById('bk'), cp = document.getElementById('cp');
+if (bk && cp && !bk.options.length && typeof BOOKS !== 'undefined') {
+  let last = ''; try { last = localStorage.getItem('pb-last') || ''; } catch (e) {}
+  const [id, ch] = last.split(' ');
+  const i = Math.max(0, BOOKS.findIndex(b => b.id === id));
+  bk.innerHTML = BOOKS.map((b, k) => `<option value="${k}">${b.en}</option>`).join('');
+  bk.value = i;
+  cp.innerHTML = Array.from({length: BOOKS[i].ch}, (_, k) => `<option value="${k + 1}">Chapter ${k + 1}</option>`).join('');
+  cp.value = Math.min(+ch || 1, BOOKS[i].ch);
+  bk.addEventListener('change', () => { location.href = BOOKS[bk.value].file; });
+  cp.addEventListener('change', () => { location.href = BOOKS[i].file + '#c' + cp.value; });
+}
+}

@@ -256,17 +256,6 @@ if (p.get('in') && scope.querySelector(`option[value="${CSS.escape(p.get('in'))}
 if (p.get('q')) { q.value = p.get('q'); run(q.value, scope.value, false); } else { showRecent(); q.focus(); }
 }
 {
-// Book and Chapter menus, opened at the place last read; choosing one goes there
-const bk = document.getElementById('bk'), cp = document.getElementById('cp');
-let last = ''; try { last = localStorage.getItem('pb-last') || ''; } catch (e) {}
-const [id, ch] = last.split(' ');
-let i = Math.max(0, BOOKS.findIndex(b => b.id === id));
-const heNum = n => { let s = ''; for (const [v, c] of [[400, 'ת'], [300, 'ש'], [200, 'ר'], [100, 'ק'], [90, 'צ'], [80, 'פ'], [70, 'ע'], [60, 'ס'], [50, 'נ'], [40, 'מ'], [30, 'ל'], [20, 'כ'], [10, 'י'], [9, 'ט'], [8, 'ח'], [7, 'ז'], [6, 'ו'], [5, 'ה'], [4, 'ד'], [3, 'ג'], [2, 'ב'], [1, 'א']]) while (n >= v) { s += c; n -= v; } return s.replace(/יה$/, 'טו').replace(/יו$/, 'טז'); };
-const fill = c => { cp.innerHTML = Array.from({length: BOOKS[i].ch}, (_, k) => `<option value="${k + 1}">Chapter ${k + 1}</option>`).join(''); cp.value = Math.min(+c || 1, BOOKS[i].ch); };
-bk.innerHTML = BOOKS.map((b, k) => `<option value="${k}">${b.en}</option>`).join('');
-bk.value = i; fill(ch);
-bk.addEventListener('change', () => { location.href = BOOKS[bk.value].file; });
-cp.addEventListener('change', () => { location.href = BOOKS[i].file + '#c' + cp.value; });
 // results reached by a book link land just below the top bar, whatever its height
 const top = document.querySelector('.top');
 const setTop = () => document.documentElement.style.setProperty('--toph', top.offsetHeight + 'px');
