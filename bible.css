@@ -1,0 +1,201 @@
+@font-face{font-family:"STIX Two Text";src:url(fonts/STIXTwoText.ttf) format("truetype");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"STIX Two Text";src:url(fonts/STIXTwoText-Italic.ttf) format("truetype");font-weight:400 700;font-style:italic;font-display:swap}
+/* Hebrew sized to STIX Two Text at 100%. Measured by rendering every letter: Frank Ruhl Libre's Latin stands as tall as STIX
+   (capitals 99.6%, small letters 101.1%), so it is used at its own size (100%) and its Hebrew keeps the height the designer gave it
+   beside that Latin. Taamey D draws its Hebrew 6.55% smaller than Frank Ruhl Libre (the median over the 20 letters without
+   ascenders or descenders), so it is enlarged by exactly that much: both Hebrew fonts then stand at the same height, matched to STIX. */
+@font-face{font-family:"Frank Ruhl Libre";src:url(fonts/FrankRuhlLibre.ttf) format("truetype");font-weight:300 900;size-adjust:100%;font-display:swap}
+@font-face{font-family:"Taamey D matched";src:url(fonts/TaameyD.ttf) format("truetype");size-adjust:106.55%;font-display:swap}
+/* Modern style: white surfaces, hairline borders, soft shadows and 3px corners everywhere. Black, white and grey, plus three colours: blue for information and notes (links, references, note letters), blue also to show and indicate (word highlights, the paired word, the focus ring), red for errors, yellow for warnings; every box and control has 3px corners. Text: 18px everywhere, headings h1 42px and h2 30px, Bible verses 18-30px from the Text size slider */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161616);--soft:light-dark(#f5f5f5,#1f1f1f);--line:light-dark(#e2e2e2,#333333);--line2x:light-dark(#c4c4c4,#4a4a4a);--shadow:0 1px 2px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.05);--ink:light-dark(#1a1a1a,#e8e8e8);--mute:light-dark(#5c5c5c,#a6a6a6);--rule:var(--line);--acc:var(--ink);--gold:var(--info);--info:light-dark(#1d4fb0,#8ab4ff);--note:var(--info);--show:light-dark(#dbe6fb,#1c2f55);--hl:var(--show);--mark:var(--info);--err:light-dark(#b3261e,#ff8f85);--errbg:light-dark(#fdecea,#3a1716);--warn:light-dark(#b38600,#e0b93a);--warnbg:light-dark(#fff5cc,#3a3010);--band:var(--bg);--bandink:var(--ink);--accent:var(--gold);--tb:var(--bg);--line2:var(--ink);--cf:transparent;--cb:var(--ink);--hair:var(--line);--fill:light-dark(#ebebeb,#2c2c2c);--hov:light-dark(#f2f2f2,#242424);--pop:var(--bg);--ui:var(--ef);--fs:18px;--hf:"Taamey D matched","Frank Ruhl Libre","FrankRuehl",serif;--ef:"STIX Two Text","Frank Ruhl Libre",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+/* active state: a soft ring around button-like controls when clicked; plain text links and the logo get none */
+:focus{outline:none}
+/* the outline shows only when moving with the keyboard (Tab), never after a click or tap */
+html:not(.kbd) :focus-visible{outline:none !important}
+:is(button,input,select,.sbtn,.chs a,.pn a,.perbook a,.more,.seg button):focus-visible{outline:2px solid var(--mark);outline-offset:2px}
+html{-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 var(--ef);overflow-x:clip}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px max(16px,4vw);background:var(--tb);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(0,0,0,.04);font-family:var(--ui)}
+.home{display:inline-flex;align-items:center;gap:12px;min-height:40px;font-weight:600;text-decoration:none;margin-inline-end:auto;font-size:18px}
+.home img{width:40px;height:40px;border-radius:3px;box-shadow:0 0 0 1px var(--hair);flex:none}
+/* controls: every menu, button, field and button-like link is exactly 40px tall; white with a hairline border and a faint shadow; solid black for the one main action; menus with a plain chevron */
+.top select,.top button,#panel select,.sbtn,#inst,.sfrow select,.sfrow button,.more{font:400 18px/1.2 var(--ui);height:40px;min-height:40px;border-radius:3px;border:1px solid var(--line);background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.05);padding:0 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.top select,#panel select,.sfrow select{appearance:none;-webkit-appearance:none;padding-right:38px;background-color:var(--bg);background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-repeat:no-repeat;background-position:calc(100% - 19px) 52%,calc(100% - 14px) 52%;background-size:5px 5px}
+:is(.top button,.top select,#panel select,.sbtn,.sfrow select,.more):hover{background-color:var(--hov);border-color:var(--line2x)}
+#inst,.sfrow button,.hero .sbtn{background:var(--ink);color:var(--bg);border-color:transparent;font-weight:600}
+/* stays solid ink on hover; written strongly enough to outrank the general hover rule above */
+html :is(#inst,.sfrow button,.hero .sbtn):hover{background:var(--ink);color:var(--bg);border-color:transparent;opacity:.85}
+/* pressed: the same for every black button (Search the Bible, Search, Install): darker and pushed down 1px */
+html :is(#inst,.sfrow button,.hero .sbtn):active{background:light-dark(#000000,#cfcfcf);border-color:transparent;opacity:1;transform:translateY(1px);box-shadow:none}
+#opt[aria-expanded=true]{background:var(--fill);border-color:var(--line2x);box-shadow:none}
+.top .sbtn{padding-left:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 14 14'%3E%3Ccircle cx='6' cy='6' r='4.3' fill='none' stroke='%23777777' stroke-width='1.4'/%3E%3Cpath d='M9.3 9.3l3.6 3.6' stroke='%23777777' stroke-width='1.4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:13px center;background-size:16px 16px}
+#panel{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:14px max(16px,4vw);background:var(--soft);color:var(--ink);border-bottom:1px solid var(--line);font:18px var(--ui)}
+#panel[hidden]{display:none}
+#panel label{display:flex;gap:8px;align-items:center}
+main{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw) 64px}
+.bookhead{text-align:center;padding:44px 0 20px}
+.bookhead h1{margin:0;font-size:42px;line-height:1.1;font-weight:600}
+.bookhead h1 [lang=he]{font-family:var(--hf);font-weight:400}
+.bookhead p{color:var(--mute);margin:10px 0 0;font-size:18px}
+.scroll{overflow-x:auto}
+/* chapter buttons: just the number */
+.chs{display:flex;flex-wrap:wrap;gap:6px;padding:14px;justify-content:center;background:var(--soft);border:1px solid var(--line);border-radius:3px}
+.chs a{min-width:46px;height:40px;padding:0 4px;display:flex;align-items:center;justify-content:center;line-height:1;text-decoration:none;border:1px solid var(--line);border-radius:3px;background:var(--bg);font:18px var(--ui)}
+.chs a:hover{background:var(--bg);border-color:var(--line2x);box-shadow:var(--shadow)}
+.ch h2{display:flex;justify-content:space-between;align-items:baseline;margin:40px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--rule);color:var(--acc);font-weight:600;font-size:30px;line-height:1.1}
+.ch h2 span[lang=he]{font-family:var(--hf)}
+.v{display:grid;align-items:baseline;font-size:var(--fs);grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:7px 0;border-bottom:1px solid var(--rule)}
+/* the verse a link or search result opened: shaded for a moment, then it fades */
+.v:target{animation:landed 4s ease-out forwards}
+@keyframes landed{0%,50%{background:light-dark(#eaf0fc,#18243c)}100%{background:transparent}}
+w.hit{background:var(--hl);border-radius:3px}
+/* opened from a search: the found words only, in the same blue, fading out after three seconds */
+.v.found:target{animation:none}
+.v.found :is(mark,w.hit){transition:background-color .8s ease-out,box-shadow .8s ease-out;box-shadow:inset 0 -2px 0 var(--mark)}
+.v.found.faded :is(mark,w.hit){background-color:transparent;box-shadow:inset 0 -2px 0 transparent}
+.he{font-family:var(--hf);font-size:100%;line-height:1.8;text-align:justify;text-align-last:right}
+.en{line-height:1.8;text-align:justify;text-align-last:left;hyphens:auto}
+sup{color:var(--acc);font-size:.62em;font-family:var(--ef);font-weight:600;vertical-align:.45em;margin-inline:.15em .3em}
+.t .en,.hd{font-style:italic;color:var(--mute)}
+.hd{text-align:center;padding:14px 0 2px}
+.sc{font-variant:small-caps}
+.p{color:var(--acc);font-weight:400}
+.pn{display:flex;justify-content:space-between;gap:12px;padding-top:32px}
+.pn a{display:flex;flex-direction:row;align-items:center;gap:10px;padding:0 16px;border-radius:3px;text-decoration:none;height:40px;color:var(--ink);border:1px solid var(--line);background:var(--bg);box-shadow:0 1px 2px rgba(0,0,0,.05);font:18px/1.3 var(--ui)}
+.pn a.next{margin-left:auto}
+.pn a small{font-size:18px;color:var(--mute)}
+.pn a span[lang=he]{font-family:var(--hf)}
+.pn a:hover{background:var(--hov);border-color:var(--line2x)}
+@media(max-width:640px){.v{grid-template-columns:minmax(0,1fr);gap:4px;padding:10px 0}.home{width:100%}}
+@media print{.top,#panel,.chs,.pn{display:none}body{--fs:11pt}.v{break-inside:avoid}}
+/* index */
+.hero{background:var(--band);color:var(--bandink);padding:56px max(16px,5vw) 44px;margin:0 max(16px,4vw);text-align:center;background:var(--soft);border:1px solid var(--line);border-radius:3px;margin-top:24px}
+.hero h1{margin:0;font-size:42px;line-height:1.05;font-weight:600}
+.hero .he{text-align:center;text-align-last:center;font-size:42px;line-height:1.3;max-width:none;margin:0 auto 8px;text-wrap:balance}
+.hero p{max-width:640px;margin:16px auto 0;font-size:18px;color:var(--mute)}
+.hero .he{color:var(--mute)}
+.tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;padding-top:56px}
+.tests h2{font-size:30px;margin:0 0 12px;color:var(--acc);line-height:1.1}
+
+/* book lists: a soft panel of white buttons, like the chapter buttons */
+.bl{list-style:none;margin:0;padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:6px;background:var(--soft);border:1px solid var(--line);border-radius:3px}
+.bl a{display:flex;justify-content:space-between;align-items:center;gap:12px;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:3px;background:var(--bg);text-decoration:none;white-space:nowrap;overflow:hidden}
+.bl a:hover{border-color:var(--line2x);box-shadow:var(--shadow)}
+.bl .h{font-family:var(--hf)}
+.src{text-align:justify;hyphens:auto;color:var(--mute);font-size:18px;border-top:1px solid var(--rule);margin-top:48px;padding-top:16px}
+::selection{background:light-dark(#d9d9d9,#444444);color:var(--ink)}
+/* text size: a soft track with a small square handle */
+#panel input[type=range]{-webkit-appearance:none;appearance:none;width:200px;height:40px;background:transparent;color:var(--ink)}
+#panel input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:3px;background:var(--line2x)}
+#panel input[type=range]::-moz-range-track{height:4px;border-radius:3px;background:var(--line2x)}
+#panel input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;background:var(--ink);border:2px solid var(--bg);border-radius:3px;box-shadow:0 0 0 1px var(--ink)}
+#panel input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--ink);border:2px solid var(--bg);border-radius:3px;box-shadow:0 0 0 1px var(--ink)}
+#panel input[type=range]:focus-visible{outline-offset:4px}#panel output{min-width:3.2em;font-variant-numeric:tabular-nums}
+#inst[hidden],#instnote[hidden]{display:none}
+.hero{position:relative}.hero .inst{position:absolute;top:16px;right:max(16px,5vw)}
+#instnote{margin:0;padding:12px max(16px,4vw);background:var(--tb);color:var(--ink);border-bottom:1px solid var(--hair);font:18px/1.5 var(--ui);text-align:left;max-width:none}
+.hero #instnote{margin:0 auto 16px;border:1px solid var(--hair);border-radius:3px;max-width:640px}
+/* dictionary */
+.he w,.en w{cursor:pointer;border-radius:3px}
+/* word shading: one colour for pointing at, tapping and the matching word, the same as an open note letter */
+.he w:hover,.en w:hover{background:var(--hl)}
+w.sel{background:var(--hl)}
+w.pair{background:var(--hl);box-shadow:inset 0 -2px 0 var(--mark)}
+.qr{font-size:.85em;color:light-dark(#555,#bbb)}
+.pm{font-size:.8em;color:light-dark(#666,#aaa)}
+#dict{position:fixed;left:0;right:0;bottom:0;border-radius:3px 3px 0 0;z-index:10;max-height:min(60vh,560px);display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border-top:1px solid var(--line);box-shadow:0 -8px 30px rgba(0,0,0,.12);font-size:18px}
+#dict[hidden]{display:none}
+#dict .dh{display:flex;justify-content:space-between;align-items:center;padding:8px max(16px,4vw);background:var(--soft);border-bottom:1px solid var(--line)}
+#dict .dh button{font:400 18px var(--ui);min-height:40px;min-width:40px;background:none;border:0;border-radius:3px;color:var(--ink);cursor:pointer;padding:0 8px}
+#dict .dh button:hover{background:var(--fill)}
+/* Back and close: the same thin outline */
+#dict #dback{border:1px solid var(--line);background:var(--bg);padding:0 12px}
+#dict #dback:hover{background:var(--hov);border-color:var(--line2x)}
+#dict #dclose{width:40px;padding:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;font-variant:normal}
+#dict #dclose:hover{background:var(--hov);border-color:var(--line2x)}
+#dict .db{overflow:auto;padding:8px max(16px,4vw) 20px;max-width:1240px;width:100%;margin:0 auto}
+#dict .dw{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding:8px 0;border-bottom:1px solid var(--rule)}
+#dict .he-w{font-family:var(--hf);font-size:30px;font-weight:600}
+#dict .en-w{font-size:30px;font-weight:600}
+#dict .gm{color:light-dark(#444,#ccc);font-size:18px}
+#dict .de{padding:10px 0;border-bottom:1px solid var(--rule)}
+#dict .dl{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+#dict .lm{font-size:30px;font-weight:600;font-family:var(--hf)}
+#dict .lm[lang=el]{font-family:var(--ef)}
+#dict .tx{font-size:18px}
+#dict .sn{font-size:18px;color:light-dark(#555,#bbb);margin-inline-start:auto}
+#dict p{margin:6px 0;line-height:1.5}
+#dict a{color:var(--info);text-decoration:underline;text-underline-offset:2px}
+#dict details.lx{margin:10px 0 4px;border:1px solid var(--line);border-radius:3px;background:var(--soft)}
+#dict details.lx summary{cursor:pointer;padding:0 12px;font-weight:600;min-height:40px;display:flex;align-items:center;color:var(--gold)}
+#dict .lxb{padding:10px 14px 12px;line-height:1.6;background:var(--bg);border-top:1px solid var(--line);border-radius:0 0 3px 3px}
+#dict .lxb .ls{margin:4px 0 4px 1.1em}
+#dict .lxb>.ls,#dict .lxb>div:not(.ls)>.ls{margin-left:0}
+#dict .lsn{color:var(--gold);margin-inline-end:.3em}
+#dict .lh{font-family:var(--hf)}
+#dict .le{margin:4px 0;color:light-dark(#333,#ddd)}
+#dict .lf{margin:4px 0 6px}
+#dict .lxb hr{border:0;border-top:1px dashed var(--rule);margin:12px 0}
+#dict .lxb a[data-v]{white-space:nowrap}
+.nh{display:block;text-align:right;font-family:var(--ef);font-style:italic;font-size:.8em;color:light-dark(#555,#a6a6a6)}
+.v,.ch,.ch h2,.sr{scroll-margin-top:calc(var(--toph,60px) + 8px)}
+.hsearch{margin:16px 0 0}
+.sf h1{margin:24px 0 12px;font-size:42px;line-height:1.1;font-weight:600}
+.sfrow{display:flex;flex-wrap:wrap;gap:8px}
+/* the search field: a white box with a hairline border, like the other controls */
+.sfrow input{flex:1 1 260px;font:inherit;font-size:18px;height:40px;min-height:40px;padding:0 10px 0 34px;border:1px solid var(--line);border-radius:3px;box-shadow:inset 0 1px 2px rgba(0,0,0,.04);background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 14 14'%3E%3Ccircle cx='6' cy='6' r='4.3' fill='none' stroke='%23777777' stroke-width='1.4'/%3E%3Cpath d='M9.3 9.3l3.6 3.6' stroke='%23777777' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat 11px center/16px 16px;color:var(--ink)}
+.sfrow input:focus{border-color:var(--line2x)}
+.sfrow input::placeholder{color:var(--mute);font-style:italic}
+/* the browser's own clear-search button, redrawn as a thin ink cross (it is blue by default) */
+.sfrow input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;width:14px;height:14px;margin-inline-start:8px;cursor:pointer;background:var(--mute);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1.5 1.5l9 9M10.5 1.5l-9 9' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1.5 1.5l9 9M10.5 1.5l-9 9' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E") center/contain no-repeat}
+.sfrow input::-webkit-search-cancel-button:hover{background:var(--ink)}
+.sfrow select,.sfrow button{min-height:40px;border-radius:3px;font-size:18px}
+.sfhelp{font-size:18px;margin:10px 0 20px;line-height:1.5;text-align:justify;hyphens:auto}
+.sfhelp [lang=he]{font-family:var(--hf)}
+#res .count{font-weight:600;margin:8px 0}
+.perbook{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.perbook a{font:18px var(--ui);display:inline-flex;align-items:center;gap:6px;height:40px;text-decoration:none;border:1px solid var(--line);background:var(--bg);border-radius:3px;padding:0 12px}
+.perbook a:hover{border-color:var(--line2x);background:var(--hov)}
+.perbook a span{color:var(--gold);font-weight:600}
+.sr{border-top:1px solid var(--rule);padding-top:10px;margin-top:10px}
+.sr .ref{font-weight:600;color:var(--info);text-decoration:none;font-size:18px}
+.sr .ref:hover{text-decoration:underline;text-underline-offset:3px}
+.sr .v{border:0;padding:4px 0}
+.sh{border:1px solid var(--line);border-left:3px solid var(--info);border-radius:3px;background:var(--soft);padding:12px 16px;margin:8px 0}
+.sh .lm{font-weight:600;font-family:var(--hf)}.sh .lm[lang=el]{font-family:var(--ef)}
+.sh .sn{font-size:18px;margin-inline-start:8px}
+/* found words: the same blue as tapped words and open notes */
+mark{background:var(--hl);color:inherit;border-radius:3px}
+.more{display:flex;margin:20px auto;min-height:40px;padding:0 18px;border-radius:3px;font-size:18px}
+/* KJV margin notes */
+sup.fn{color:var(--note);font-style:italic;font-weight:600;cursor:pointer;margin-inline:0 -.1em;padding:0 .15em;border-radius:3px;position:relative}
+/* a wider invisible target around the small marker, easier to hit with a finger */
+sup.fn::before{content:"";position:absolute;inset:-.6em -.3em -.6em 0}
+sup.fn:hover,sup.fn.on{background:var(--hl)}
+sup.fn:focus-visible{outline:1px solid var(--mark);outline-offset:1px}
+/* the note opens as a card, its blue edge matching the note letter */
+#fnpop{position:absolute;z-index:8;max-width:min(420px,calc(100vw - 24px));padding:10px 14px;background:var(--pop);color:var(--ink);border:1px solid var(--line);border-left:3px solid var(--note);border-radius:3px;box-shadow:0 8px 28px rgba(0,0,0,.14);font:18px/1.5 var(--ef)}
+#fnpop[hidden]{display:none}
+#fnpop em{font-style:normal}
+@media print{sup.fn,#fnpop{display:none}}
+/* no text selecting: a verse is copied whole from the menu on its number; the search field still selects */
+body{-webkit-user-select:none;user-select:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+/* verse numbers open the copy menu */
+.v>.en>sup:not(.fn),.v>.he>sup:not(.fn){cursor:pointer;border-radius:3px;padding:0 .15em}
+.v>.en>sup:not(.fn):hover,.v>.he>sup:not(.fn):hover,.v>.en>sup.on,.v>.he>sup.on{background:var(--hl)}
+.v>.en>sup:not(.fn):focus-visible,.v>.he>sup:not(.fn):focus-visible{outline:2px solid var(--mark);outline-offset:1px}
+#copypop{position:absolute;z-index:9;display:flex;flex-direction:column;gap:4px;padding:6px;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--info);border-radius:3px;box-shadow:0 8px 28px rgba(0,0,0,.14)}
+#copypop[hidden]{display:none}
+#copypop button{font:400 18px/1.2 var(--ui);height:40px;padding:0 16px;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink);cursor:pointer;text-align:left;white-space:nowrap}
+#copypop button[hidden]{display:none}
+#copypop button:hover{background:var(--hov);border-color:var(--line2x)}
+#copypop button:focus-visible{outline:2px solid var(--mark);outline-offset:1px}
+@media print{#copypop{display:none}}
+/* messages: yellow for a warning (nothing found), red for an error (something failed to load) */
+.msg{border:1px solid var(--line);border-left:3px solid;border-radius:3px;padding:10px 14px;margin:10px 0;font:18px/1.5 var(--ui)}
+.msg.warn{border-left-color:var(--warn);background:var(--warnbg)}
+.msg.err{border-left-color:var(--err);background:var(--errbg)}

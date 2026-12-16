@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search · Parallel Bible</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161616"><link rel="icon" type="image/png" href="icons/icon-192.png?v=128"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=128">
+<link rel="stylesheet" href="bible.css?v=128"></head>
+<body class="searchpage">
+<header class="top"><a class="home" href="index.html"><img src="icons/logo.png?v=128" alt="" width="40" height="40">Parallel Bible</a><select id="bk" aria-label="Book"></select><select id="cp" aria-label="Chapter"></select><button id="inst" hidden>Install app</button></header>
+<p id="instnote" hidden>To install, open the Parallel Bible folder and double-click <b>Start Parallel Bible.cmd</b>. The Bible opens in your browser from your own computer, and this button then installs it.</p>
+<main>
+<form id="sf" class="sf" role="search">
+ <h1>Search</h1>
+ <div class="sfrow">
+  <input id="q" type="search" name="q" autocomplete="off" spellcheck="false" aria-label="Search words" placeholder="English, Hebrew, or Strong’s number">
+  <select id="in" name="in" aria-label="Where to search"><option value="all">Whole Bible</option><option value="ot">Old Testament</option><option value="nt">New Testament</option></select>
+  <button type="submit">Search</button>
+ </div>
+ <p class="sfhelp">English: <i>light</i>, <i>love*</i> (love, loved, lovest…), <i>"in the beginning"</i> (exact phrase). Hebrew: <span lang="he" dir="rtl">אור</span> or <span lang="he" dir="rtl">אוֹר</span> (vowels optional; finds the letters inside longer words too; in words of five letters or more ו and י are optional, so <span lang="he" dir="rtl">ירושלים</span> also finds <span lang="he" dir="rtl">ירושלם</span>). Strong’s: <i>H216</i> or <i>G25</i>. Several words: every verse with all of them.</p>
+</form>
+<div id="res" aria-live="polite"></div>
+</main>
+<script src="books.js"></script><script src="app.js?v=128"></script><script src="match.js?v=128"></script><script src="search.js?v=128"></script>
+</body></html>

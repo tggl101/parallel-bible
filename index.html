@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parallel Bible</title>
+<meta name="claude:search" content="A parallel Hebrew and English Bible: the Masoretic Hebrew text and the Delitzsch Hebrew New Testament on the left, the King James Version on the right, verse by verse. Pick a book to read it chapter by chapter, tap any word for its dictionary meaning, with options for Hebrew vowel and cantillation marks and text size. Also called an interlinear-style diglot or bilingual Bible.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161616"><link rel="icon" type="image/png" href="icons/icon-192.png?v=128"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=128">
+<link rel="stylesheet" href="bible.css?v=128"></head>
+<body>
+<header class="hero">
+<p class="he" lang="he" dir="rtl">תּוֹרָה נְבִיאִים וּכְתוּבִים — הַבְּרִית הַחֲדָשָׁה</p>
+<h1>The Holy Bible in Hebrew and English</h1>
+<p>Hebrew on the left, King James Version on the right, aligned verse by verse. Old Testament from the Westminster Leningrad Codex; New Testament from Franz Delitzsch's Hebrew translation.</p>
+<p class="hsearch"><a class="sbtn" href="search.html">Search the Bible</a></p>
+</header>
+<main>
+<div class="tests">
+<section><h2>Old Testament</h2><ul class="bl" id="ot"></ul></section>
+<section><h2>New Testament</h2><ul class="bl" id="nt"></ul></section>
+</div>
+<p class="src">Hebrew Old Testament: Westminster Leningrad Codex as tagged word by word in the Open Scriptures Hebrew Bible (CC BY 4.0), with vowels and cantillation, in its own verse numbering; where it differs from the KJV the Hebrew chapter and verse are shown beside the text. Written (ketiv) forms appear in the text with the read (qere) form after them in brackets. New Testament Hebrew: Delitzsch Hebrew New Testament with niqqud (CrossWire module HebDelitzsch, based on Delitzsch 1885 as revised). English: King James Version, 1769 text, with supplied words in italics. Tap any word for its meaning: Strong’s Hebrew and Greek dictionaries from Open Scriptures (CC BY-SA); full entries from the Brown-Driver-Briggs Hebrew and English Lexicon (1906; digital edition by Open Scriptures, CC BY 4.0) and G. Abbott-Smith’s Manual Greek Lexicon of the New Testament (1922, public domain). Texts from CrossWire Bible Society SWORD modules.</p>
+</main>
+<script src="books.js"></script><script src="app.js?v=128"></script>
+<script>{
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+for (const t of ['ot','nt']) document.getElementById(t).innerHTML = BOOKS.filter(b => b.t === t)
+  .map(b => `<li><a href="${esc(b.file)}"><span>${esc(b.en)}</span><span class="h" lang="he" dir="rtl">${esc(b.he)}</span></a></li>`).join('');
+}</script>
+</body></html>
