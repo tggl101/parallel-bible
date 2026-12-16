@@ -258,3 +258,8 @@ html{scrollbar-gutter:stable}
 .top,#panel,#instnote,#dict .dh{padding-left:var(--side);padding-right:var(--side)}
 /* Help page body text justified like the English Bible text and the search tips */
 .help :is(p,li,dd){text-align:justify;hyphens:auto}
+/* Help: quick-start box */
+.help .start{margin:0 0 24px;padding:16px 24px 12px;border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:3px}
+.help .start h2{margin:0 0 8px;padding:0;border:0;font-size:22px}
+.help .start ol{margin:0;padding-inline-start:1.4em}
+.help .start li{margin:4px 0}
