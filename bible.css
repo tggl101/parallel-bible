@@ -243,3 +243,8 @@ kbd{font:15px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border:1px solid
 @media(max-width:640px){.top #back:not([hidden])+.home{width:calc(100% - 48px)}}
 @media print{#back{display:none}}
 #dict #dback{display:inline-flex;align-items:center;justify-content:center;width:40px;padding:0}
+/* Previous / next book: drawn arrows like the other buttons; room below so the round ↑ button never covers them */
+.pn a{gap:8px}
+.pn a svg{flex:none}
+.pn a.prev{padding-left:12px}.pn a.next{padding-right:12px}
+.pn{padding-bottom:48px}

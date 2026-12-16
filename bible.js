@@ -14,7 +14,8 @@ const syncCh = () => { const m = /^#c(\d+)/.exec(location.hash) || /^#v(\d+)-/.e
 addEventListener('hashchange', syncCh); syncCh();
 
 const pn = $('pn'), prev = BOOKS[idx - 1], next = BOOKS[idx + 1];
-const link = (b, dir) => `<a class="${dir}" href="${b.file}" aria-label="${dir === 'prev' ? 'Previous book' : 'Next book'}: ${b.en}"><span>${dir === 'prev' ? '← ' : ''}${b.en}${dir === 'next' ? ' →' : ''}</span></a>`;
+const arrow = d => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const link = (b, dir) => `<a class="${dir}" href="${b.file}" aria-label="${dir === 'prev' ? 'Previous book' : 'Next book'}: ${b.en}">${dir === 'prev' ? arrow('M19 12H5M11.5 5.5 5 12l6.5 6.5') : ''}<span>${b.en}</span>${dir === 'next' ? arrow('M5 12h14M12.5 5.5 19 12l-6.5 6.5') : ''}</a>`;
 pn.innerHTML = (prev ? link(prev, 'prev') : '<span></span>') + (next ? link(next, 'next') : '');
 
 // keep the chapter menu in step with the chapter on screen
