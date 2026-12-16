@@ -62,7 +62,7 @@ async function run(text, where, push) {
   if (push) { const u = new URL(location); u.searchParams.set('q', text); u.searchParams.set('in', where); history.replaceState(null, '', u); }
   if (!text) { res.innerHTML = ''; return; }
   const terms = parse(text);
-  if (!terms.length) { res.innerHTML = '<p>Type a word to search for.</p>'; return; }
+  if (!terms.length) { res.innerHTML = `<p class="msg warn">“${esc(text)}” has no letters or numbers to search for. Type a word, such as <i>light</i>.</p>`; return; }
   res.innerHTML = '<p>Searching…</p>';
   try { await loadData(); } catch (e) { res.innerHTML = '<p class="msg err">The search data could not be loaded.</p>'; return; }
   await Promise.all([...new Set(terms.filter(t => t.k === 's').map(t => t.code[0]))].map(loadDict));

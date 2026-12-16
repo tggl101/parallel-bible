@@ -274,3 +274,5 @@ html{scrollbar-gutter:stable}
 .about a{color:var(--info);text-underline-offset:3px}
 /* dictionary: a line between entries, none after the last */
 #dict .de:not(:has(~ .de)){border-bottom:0}
+/* warning messages start with a warning sign */
+.msg.warn::before{content:"⚠\FE0E";color:var(--warn);font-weight:700;margin-inline-end:8px}
