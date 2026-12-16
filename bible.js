@@ -191,7 +191,7 @@ if (row && row.classList.contains('v')) {
   mark(row.querySelector('.en'), t => PBMatch.enRanges(t, terms));
   mark(row.querySelector('.he'), t => PBMatch.heRanges(t, terms));
   // Strong's numbers: every word tagged with that number
-  const codes = terms.filter(t => t.k === 's').map(t => t.code);
+  const codes = terms.filter(t => t.k === 's' && !t.neg).map(t => t.code);
   if (codes.length) row.querySelectorAll('w[s]').forEach(w => {
     if (w.getAttribute('s').split(' ').some(c => codes.includes(c))) w.classList.add('hit');
   });
