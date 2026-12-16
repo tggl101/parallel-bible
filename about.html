@@ -9,33 +9,9 @@
 <main class="about">
 <img class="alogo" src="icons/icon-192.png?v=129" alt="" width="120" height="120">
 <h1>Parallel Bible</h1>
-<p class="aver">Version 1.0</p>
-<p class="aoff" id="aoff" hidden></p>
-<p class="asub">The Hebrew Bible and the King James Version, side by side, verse by verse.</p>
+<p class="aver">1.0</p>
 <p class="aweb"><a href="https://tggl101.github.io/parallel-bible/">tggl101.github.io/parallel-bible</a></p>
-<ul class="alinks">
-<li><a href="help.html">How to use it</a></li>
-<li><a href="index.html#credits">Texts and credits</a></li>
-<li><a href="https://github.com/tggl101/parallel-bible/blob/main/LICENSE">Licence: GNU GPL 3.0</a></li>
-<li><a href="https://github.com/tggl101/parallel-bible">Source code</a></li>
-<li><a href="help.html#faq">Privacy</a></li>
-</ul>
-<p class="afoot">Free to read, free to share.<br>No account, no advertising, no tracking.</p>
+<p class="alinks"><a href="index.html#credits">Texts and Credits</a><br><a href="https://github.com/tggl101/parallel-bible/blob/main/LICENSE">Licence (GNU GPL 3.0)</a><br>Free, with no ads and no tracking</p>
 </main>
 <script src="books.js"></script><script src="app.js?v=129"></script>
-<script>{
-const el = document.getElementById('aoff');
-// saved only once the offline worker is active: it becomes active after the whole Bible is stored
-const show = async () => {
-  const reg = await navigator.serviceWorker.getRegistration();
-  const keys = await caches.keys();
-  el.textContent = reg && reg.active && keys.some(n => n.startsWith('pb-')) ? 'Saved on this device: works offline' : 'Not yet saved for offline use';
-  el.hidden = false;
-};
-if (self.caches && navigator.serviceWorker) {
-  show().catch(() => {});
-  navigator.serviceWorker.addEventListener('controllerchange', () => show().catch(() => {}));
-  navigator.serviceWorker.ready.then(() => show().catch(() => {}));
-}
-}</script>
 </body></html>
