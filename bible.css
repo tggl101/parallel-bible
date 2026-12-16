@@ -25,11 +25,11 @@ a{color:inherit}
 .top select,.top button,#panel select,.sbtn,#inst,.sfrow select,.sfrow button,.more{font:400 18px/1.2 var(--ui);height:40px;min-height:40px;border-radius:3px;border:1px solid var(--line);background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.05);padding:0 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .top select,#panel select,.sfrow select{appearance:none;-webkit-appearance:none;padding-right:38px;background-color:var(--bg);background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-repeat:no-repeat;background-position:calc(100% - 19px) 52%,calc(100% - 14px) 52%;background-size:5px 5px}
 :is(.top button,.top select,#panel select,.sbtn,.sfrow select,.more):hover{background-color:var(--hov);border-color:var(--line2x)}
-#inst,.sfrow button,.hero .sbtn{background:var(--ink);color:var(--bg);border-color:transparent;font-weight:600}
+#inst,.sfrow button,.hero .sbtn,.recent .rclear{background:var(--ink);color:var(--bg);border-color:transparent;font-weight:600}
 /* stays solid ink on hover; written strongly enough to outrank the general hover rule above */
-html :is(#inst,.sfrow button,.hero .sbtn):hover{background:var(--ink);color:var(--bg);border-color:transparent;opacity:.85}
+html :is(#inst,.sfrow button,.hero .sbtn,.recent .rclear):hover{background:var(--ink);color:var(--bg);border-color:transparent;opacity:.85}
 /* pressed: the same for every black button (Search the Bible, Search, Install): darker and pushed down 1px */
-html :is(#inst,.sfrow button,.hero .sbtn):active{background:light-dark(#000000,#cfcfcf);border-color:transparent;opacity:1;transform:translateY(1px);box-shadow:none}
+html :is(#inst,.sfrow button,.hero .sbtn,.recent .rclear):active{background:light-dark(#000000,#cfcfcf);border-color:transparent;opacity:1;transform:translateY(1px);box-shadow:none}
 #opt[aria-expanded=true]{background:var(--fill);border-color:var(--line2x);box-shadow:none}
 .top .sbtn{padding-left:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 14 14'%3E%3Ccircle cx='6' cy='6' r='4.3' fill='none' stroke='%23777777' stroke-width='1.4'/%3E%3Cpath d='M9.3 9.3l3.6 3.6' stroke='%23777777' stroke-width='1.4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:13px center;background-size:16px 16px}
 #panel{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:14px max(16px,4vw);background:var(--soft);color:var(--ink);border-bottom:1px solid var(--line);font:18px var(--ui)}
@@ -300,7 +300,7 @@ details.sfhelp{border:1px solid var(--line);border-radius:3px;background:var(--s
 .recent{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font:18px var(--ui)}
 .recent > span{color:var(--mute)}
 .recent small{color:var(--mute);font-size:16px}
-.recent .rclear{padding:6px 4px;border-color:transparent;background:none;color:var(--info);text-decoration:underline;text-underline-offset:3px}
+.recent .rclear{height:40px;min-height:40px;padding:0 14px;background:var(--ink);color:var(--bg);border-color:transparent;font-weight:600}
 .goto{margin:8px 0}
 .goto a{color:var(--info);text-underline-offset:3px;font-size:18px}
 /* a typed quotation mark in an example: the same upright mark in English and Hebrew */
