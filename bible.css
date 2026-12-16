@@ -265,7 +265,7 @@ html{scrollbar-gutter:stable}
 .help .start li{margin:4px 0}
 /* About page, in the style of an app's About window */
 .about{text-align:center;padding-top:56px;padding-bottom:64px;font-size:18px}
-.about .alogo{display:block;margin:0 auto 24px;width:120px;height:120px;border-radius:24px}
+.about .alogo{display:block;margin:0 auto 24px;width:120px;height:120px;border-radius:9px;box-shadow:0 0 0 1px var(--hair)}
 .about h1{margin:0;font-size:24px;line-height:1.3;font-weight:600}
 .about p{margin:0}
 .about .aver{margin-top:4px}
