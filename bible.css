@@ -238,7 +238,7 @@ kbd{font:15px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border:1px solid
 #totop[hidden],#dict:not([hidden])~#totop{display:none}
 @media print{#totop{display:none}}
 /* Back button (installed app only) */
-.top #back{gap:6px;padding:0 14px 0 10px}
+.top #back{width:40px;padding:0}
 .top #back[hidden]{display:none}
-@media(max-width:640px){.top #back:not([hidden])+.home{width:calc(100% - 110px)}}
+@media(max-width:640px){.top #back:not([hidden])+.home{width:calc(100% - 48px)}}
 @media print{#back{display:none}}

@@ -66,7 +66,7 @@ if (top && installed && !android) {
   const btn = document.createElement('button');
   btn.id = 'back'; btn.type = 'button';
   btn.setAttribute('aria-label', 'Back'); btn.title = 'Back (Alt + ←)';
-  btn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19 12H5M11.5 5.5 5 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span>';
+  btn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19 12H5M11.5 5.5 5 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   // Chrome and Edge know exactly whether there is a page behind this one; others: any history at all
   const canGoBack = () => self.navigation && 'canGoBack' in navigation ? navigation.canGoBack : history.length > 1;
   const sync = () => { btn.hidden = !canGoBack(); };
