@@ -303,3 +303,5 @@ details.sfhelp{border:1px solid var(--line);border-radius:3px;background:var(--s
 .recent .rclear{padding:6px 4px;border-color:transparent;background:none;color:var(--info);text-decoration:underline;text-underline-offset:3px}
 .goto{margin:8px 0}
 .goto a{color:var(--info);text-underline-offset:3px;font-size:18px}
+/* a typed quotation mark in an example: the same upright mark in English and Hebrew */
+.q{font-family:var(--ef);font-style:normal}
