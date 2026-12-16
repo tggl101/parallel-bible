@@ -251,3 +251,5 @@ kbd{font:15px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border:1px solid
 #dict #dclose{display:inline-flex;align-items:center;justify-content:center}
 /* every page keeps the scrollbar space, so short pages (search) line up with long ones */
 html{scrollbar-gutter:stable}
+/* home header: same width as the book lists below it (main stops at 1240px) */
+.hero{width:calc(min(100%,1240px) - 2*max(16px,4vw));margin:24px auto 0}
