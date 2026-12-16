@@ -280,3 +280,7 @@ html{scrollbar-gutter:stable}
 .msg.err::before{content:"!";display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;border-radius:50%;background:var(--err);color:var(--bg);font-weight:700;font-size:.9em;line-height:1;vertical-align:.05em;margin-inline-end:8px}
 /* a warning in place of the results count is ordinary text, like the other warnings */
 #res .count.msg{font-weight:400}
+/* warning and error signs: drawn icons of the same size (triangle for warnings, circle for errors), coloured from the theme */
+.msg.warn::before,.msg.err::before{content:"";display:inline-block;width:20px;height:20px;border-radius:0;vertical-align:-4px;margin-inline-end:8px;font-size:0;-webkit-mask:var(--sign) center/contain no-repeat;mask:var(--sign) center/contain no-repeat}
+.msg.warn::before{--sign:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2 23 21.5H1Z M11 8.5h2v6.5h-2Z M12 16.6a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 1 0 0-2.6Z'/%3E%3C/svg%3E");background:var(--warn)}
+.msg.err::before{--sign:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1a11 11 0 1 0 0 22 11 11 0 1 0 0-22Z M11 5.8h2v8.4h-2Z M12 16a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 1 0 0-2.6Z'/%3E%3C/svg%3E");background:var(--err)}
