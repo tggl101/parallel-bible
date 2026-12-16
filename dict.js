@@ -199,7 +199,7 @@ function entry(code) {
 
 let history = [];
 function show(html) {
-  panel.innerHTML = `<div class="dh">${history.length > 1 ? '<button id="dback" type="button">← Back</button>' : '<span></span>'}<button id="dclose" type="button" aria-label="Close dictionary">✕</button></div><div class="db">${html}</div>`;
+  panel.innerHTML = `<div class="dh">${history.length > 1 ? '<button id="dback" type="button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19 12H5M11.5 5.5 5 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button>' : '<span></span>'}<button id="dclose" type="button" aria-label="Close dictionary">✕</button></div><div class="db">${html}</div>`;
   panel.hidden = false;
   panel.querySelector('.db').scrollTop = 0;
   const sel = document.querySelector('w.sel');
