@@ -39,6 +39,8 @@ const inScope = (bi, where) => {
   return BOOKS[bi].id === where;
 };
 const scopeName = where => scope.querySelector(`option[value="${CSS.escape(where)}"]`)?.textContent || 'Whole Bible';
+// 'in the New Testament', 'in the Gospels', but 'in Ruth'
+const inName = where => (/^(ot|nt)$/.test(where) || SECTIONS.some(x => x.v === where) ? 'the ' : '') + scopeName(where);
 
 // ---- verse references: John 3:16, Ps 23, 1 Cor 13:4-7, Gen 1-3, John 3:16, 18; Rom 5:8 ----
 const norm = s => s.toLowerCase().replace(/^(iii|ii|i|first|second|third)(?=\s)/, m => ({i: '1', ii: '2', iii: '3', first: '1', second: '2', third: '3'})[m]).replace(/[\s.]/g, '');
@@ -91,7 +93,7 @@ function refs(text, where) {
       const c = v1 && first === undefined ? c1 : c2, nv = [...I.keys()].filter(x => x.startsWith(`${bi}:${c}:`)).length;
       return {err: `${b.en} ${c} has ${nv} verse${nv === 1 ? '' : 's'}.`};
     }
-    if (last < first) return {err: `${part}: the second place comes before the first.`};
+    if (last < first) return {err: `${part}: the range ends before it begins.`};
     for (let i = first; i <= last; i++) rows.push(i);
     labels.push((name || !labels.length ? b.en + ' ' : '') + part.slice(name ? name.length : 0).trim().replace(/\s+/g, '').replace('.', ':').replace('-', '–'));
     ch = c2; afterComma = parts[k + 1] === ',';
@@ -146,7 +148,7 @@ function more() {
   shown = end;
   const btn = $('more'); if (btn) btn.remove();
   $('list').insertAdjacentHTML('beforeend', html);
-  if (shown < hits.length) $('list').insertAdjacentHTML('afterend', `<button id="more" type="button" class="more">Show more (${(hits.length - shown).toLocaleString('en')} left)</button>`);
+  if (shown < hits.length) $('list').insertAdjacentHTML('afterend', `<button id="more" type="button" class="more">Show more (${(hits.length - shown).toLocaleString('en')} remaining)</button>`);
   const b2 = $('more'); if (b2) b2.addEventListener('click', more);
 }
 const warn = html => { res.innerHTML = `<p class="msg warn">${html}</p>`; };
@@ -180,10 +182,10 @@ async function run(text, where, push) {
   if (r && r.err) return warn(esc(r.err));
   if (r) { remember(text, where); cur = []; curText = ''; hits = r.rows; return show(`${esc(r.label)} · ${count(hits.length)}`); }
   const terms = parse(text);
-  if (!terms.length) return warn(`“${esc(text)}” has no letters or numbers to search for. Type a word, such as <i>light</i>.`);
+  if (!terms.length) return warn(`“${esc(text)}” contains no letters or numbers. Enter a word, such as <i>light</i>.`);
   const wild = terms.find(t => t.k === 'w');
-  if (wild) return warn(`“${esc(wild.raw)}” would match every word. Add at least one letter, such as <i>love*</i>.`);
-  if (terms.every(t => t.neg)) return warn('A minus sign only leaves verses out. Add a word to find as well, such as <i>light -darkness</i>.');
+  if (wild) return warn(`“${esc(wild.raw)}” would match every word. Include at least one letter, such as <i>love*</i>.`);
+  if (terms.every(t => t.neg)) return warn('A minus sign only excludes verses. Include a word to find as well, such as <i>light -darkness</i>.');
   await Promise.all([...new Set(terms.filter(t => t.k === 's').map(t => t.code[0]))].map(loadDict));
   if (!HE) HE = SX.map(r => heKey(r[3])[0]);
   cur = terms; curText = text;
@@ -198,14 +200,14 @@ async function run(text, where, push) {
   if (!hits.length) {
     // nothing found: say what was searched for, and what to try instead
     const tips = ['Check the spelling'];
-    if (/^[A-Za-z]+$/.test(text)) tips.push(`try <i>${esc(text)}*</i> to find words that start with it`);
+    if (/^[A-Za-z]+$/.test(text)) tips.push(`try <i>${esc(text)}*</i> for words beginning with it`);
     if (where !== 'all') tips.push('search the Whole Bible');
     const say = tips.length > 2 ? tips.slice(0, -1).join(', ') + ', or ' + tips[tips.length - 1] : tips.join(', or ');
-    res.innerHTML = heads + open + `<p class="count msg warn">No verses found for “${esc(text.replace(/^"(.*)"$/, '$1'))}”${where !== 'all' ? ` in ${esc(scopeName(where))}` : ''}. ${say}.</p>`;
+    res.innerHTML = heads + open + `<p class="count msg warn">No verses contain “${esc(text.replace(/^"(.*)"$/, '$1'))}”${where !== 'all' ? ` in ${esc(inName(where))}` : ''}. ${say}.</p>`;
     return;
   }
   const nb = new Set(hits.map(i => SX[i][0])).size;
-  show(`${count(hits.length)}${nb > 1 ? ` in ${nb} books` : ''}${where !== 'all' ? ` · ${esc(scopeName(where))}` : ''}`, heads + open);
+  show(`${count(hits.length)} found${nb > 1 ? ` in ${nb} books` : ''}${where !== 'all' ? ` · ${esc(scopeName(where))}` : ''}`, heads + open);
 }
 
 const heNum = n => { let s = ''; for (const [v, c] of [[400, 'ת'], [300, 'ש'], [200, 'ר'], [100, 'ק'], [90, 'צ'], [80, 'פ'], [70, 'ע'], [60, 'ס'], [50, 'נ'], [40, 'מ'], [30, 'ל'], [20, 'כ'], [10, 'י'], [9, 'ט'], [8, 'ח'], [7, 'ז'], [6, 'ו'], [5, 'ה'], [4, 'ד'], [3, 'ג'], [2, 'ב'], [1, 'א']]) while (n >= v) { s += c; n -= v; } return s.replace(/יה$/, 'טו').replace(/יו$/, 'טז'); };
@@ -233,7 +235,7 @@ res.addEventListener('click', async e => {
     const he = c.dataset.copy === 'he';
     const text = hits.map(i => he ? (SX[i][3] ? `${BOOKS[SX[i][0]].he} ${SX[i][2].replace(/\d+/g, d => heNum(+d))}\n${SX[i][3]}` : '') : `${refOf(i)}\n${SX[i][4]}`).filter(Boolean).join('\n\n');
     const label = c.textContent, ok = text && await copyText(text);
-    c.textContent = ok ? `Copied ${count(hits.length)}` : 'Could not copy';
+    c.textContent = ok ? `Copied ${count(hits.length)}` : 'Copying failed';
     setTimeout(() => { c.textContent = label; }, 2500);
     return;
   }
