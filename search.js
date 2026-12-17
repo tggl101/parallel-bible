@@ -168,7 +168,7 @@ const recent = () => { try { return JSON.parse(localStorage.getItem(RKEY)) || []
 const remember = (text, where) => { try { localStorage.setItem(RKEY, JSON.stringify([[text, where], ...recent().filter(([t, w]) => t !== text || w !== where)].slice(0, 8))); } catch (e) {} };
 function showRecent() {
   const r = recent();
-  res.innerHTML = r.length ? `<div class="recent"><span>Recent searches:</span> ${r.map(([t, w], k) => `<button type="button" data-r="${k}">${esc(t)}${w !== 'all' ? ` <small>· ${esc(scopeName(w))}</small>` : ''}</button>`).join(' ')} <button type="button" class="rclear" data-clear>Clear</button></div>` : '';
+  res.innerHTML = r.length ? `<div class="recent"><span>Recent searches:</span> ${r.map(([t, w], k) => `<button type="button" data-r="${k}">${esc(t)}${w !== 'all' ? ` <small>— ${esc(scopeName(w))}</small>` : ''}</button>`).join(' ')} <button type="button" class="rclear" data-clear>Clear</button></div>` : '';
 }
 
 async function run(text, where, push) {
@@ -180,7 +180,7 @@ async function run(text, where, push) {
   // a verse reference lists those verses
   const r = refs(text, where);
   if (r && r.err) return warn(esc(r.err));
-  if (r) { remember(text, where); cur = []; curText = ''; hits = r.rows; return show(`${esc(r.label)} · ${count(hits.length)}`); }
+  if (r) { remember(text, where); cur = []; curText = ''; hits = r.rows; return show(`${esc(r.label)} — ${count(hits.length)}`); }
   const terms = parse(text);
   if (!terms.length) return warn(`“${esc(text)}” contains no letters or numbers. Enter a word, such as <i>light</i>.`);
   const wild = terms.find(t => t.k === 'w');
@@ -207,7 +207,7 @@ async function run(text, where, push) {
     return;
   }
   const nb = new Set(hits.map(i => SX[i][0])).size;
-  show(`${count(hits.length)} found${nb > 1 ? ` in ${nb} books` : ''}${where !== 'all' ? ` · ${esc(scopeName(where))}` : ''}`, heads + open);
+  show(`${count(hits.length)} found${nb > 1 ? ` in ${nb} books` : ''}${where !== 'all' ? ` — ${esc(scopeName(where))}` : ''}`, heads + open);
 }
 
 const heNum = n => { let s = ''; for (const [v, c] of [[400, 'ת'], [300, 'ש'], [200, 'ר'], [100, 'ק'], [90, 'צ'], [80, 'פ'], [70, 'ע'], [60, 'ס'], [50, 'נ'], [40, 'מ'], [30, 'ל'], [20, 'כ'], [10, 'י'], [9, 'ט'], [8, 'ח'], [7, 'ז'], [6, 'ו'], [5, 'ה'], [4, 'ד'], [3, 'ג'], [2, 'ב'], [1, 'א']]) while (n >= v) { s += c; n -= v; } return s.replace(/יה$/, 'טו').replace(/יו$/, 'טז'); };
