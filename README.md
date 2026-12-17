@@ -1,7 +1,7 @@
 # Parallel Bible — Hebrew and English
 
 The Hebrew Bible (Westminster Leningrad Codex), the Delitzsch Hebrew New Testament and the
-King James Version, side by side. Tap any word for its meaning. Works offline once loaded,
+King James Version, side by side. Select any word for its meaning. Works offline once loaded,
 and can be installed as an app.
 
 **Read it:** https://tggl101.github.io/parallel-bible/
