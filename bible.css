@@ -311,3 +311,6 @@ details.sfhelp{border:1px solid var(--line);border-radius:3px;background:var(--s
 @keyframes pb-show{to{visibility:visible}}
 /* the buttons' own drawn icons, inside a sentence of the Guide */
 .ico{width:1.1em;height:1.1em;vertical-align:-.2em}
+.about .adesc{margin-top:16px;color:var(--mute)}
+.about .anote{margin-top:24px;color:var(--mute)}
+.about :is(.adesc,.anote){text-wrap:balance}
