@@ -184,7 +184,7 @@ function full(code) {
 }
 function entry(code) {
   const d = SD[code[0]] && SD[code[0]][code.slice(1)];
-  if (!d) return `<p>No dictionary entry for ${esc(code)}.</p>`;
+  if (!d) return `<p>No dictionary entry exists for ${esc(code)}.</p>`;
   const [lemma, xlit, pron, der, def, kjv] = d;
   const lang = code[0] === 'H' ? 'he' : 'el';
   return `<section class="de">
@@ -192,7 +192,7 @@ function entry(code) {
     <span class="tx">${esc(xlit)}${pron ? ' · <i>' + esc(pron) + '</i>' : ''}</span><span class="sn">Strong’s ${esc(code)}</span></div>
     ${def ? `<p><b>Meaning:</b> ${refs(def)}</p>` : ''}
     ${der ? `<p><b>Origin:</b> ${refs(der)}</p>` : ''}
-    ${kjv ? `<p><b>KJV translates it:</b> ${refs(kjv)}</p>` : ''}
+    ${kjv ? `<p><b>Rendered in the KJV as:</b> ${refs(kjv)}</p>` : ''}
     ${full(code)}
   </section>`;
 }
@@ -218,8 +218,8 @@ async function open(view) {
     const r = bySpelling(view.word);
     if (r.gram) { view.codes = []; view.gram = grammar(r.gram, view.word); view.none = 'A preposition joined to a pronoun; it has no separate dictionary entry.'; }
     else view.codes = r;
-    view.note = r.greek ? 'A word the Hebrew Old Testament does not have: this is the Greek word it translates, from the same verse'
-      : view.codes.length ? 'Matched by spelling (this Hebrew New Testament has no word tags): most likely meaning first' : '';
+    view.note = r.greek ? 'This word does not occur in the Hebrew Old Testament; the entry shown is the Greek word it translates in the same verse'
+      : view.codes.length ? 'Matched by spelling, as this Hebrew New Testament has no word tags; the most probable meaning is listed first' : '';
     if (r.greek && !have('G')) { try { await loadDict('G'); } catch (e) { show('<p class="msg err">The dictionary file could not be loaded.</p>'); return; } }
     view.spell = false;
   }

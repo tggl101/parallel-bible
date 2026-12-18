@@ -149,7 +149,7 @@ document.addEventListener('click', async e => {
   if (b && verse) {
     const col = verse.querySelector('.' + b.dataset.col);
     const ok = col && await copy(refOf(verse, b.dataset.col) + '\n' + textOf(col));
-    b.textContent = ok ? 'Copied' : 'Could not copy';
+    b.textContent = ok ? 'Copied' : 'Copying failed';
     setTimeout(close, 900); return;
   }
   if (!e.target.closest('#copypop')) close();

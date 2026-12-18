@@ -176,7 +176,7 @@ async function run(text, where, push) {
   if (push) { const u = new URL(location); if (text) { u.searchParams.set('q', text); u.searchParams.set('in', where); } else { u.searchParams.delete('q'); u.searchParams.delete('in'); } history.replaceState(null, '', u); }
   if (!text) { showRecent(); return; }
   res.innerHTML = '<p>Searching…</p>';
-  try { await loadData(); } catch (e) { res.innerHTML = '<p class="msg err">The search data could not be loaded. Check your internet connection and try again.</p>'; return; }
+  try { await loadData(); } catch (e) { res.innerHTML = '<p class="msg err">The search data could not be loaded. Check the internet connection and try again.</p>'; return; }
   // a verse reference lists those verses
   const r = refs(text, where);
   if (r && r.err) return warn(esc(r.err));
@@ -200,8 +200,8 @@ async function run(text, where, push) {
   if (!hits.length) {
     // nothing found: say what was searched for, and what to try instead
     const tips = ['Check the spelling'];
-    if (/^[A-Za-z]+$/.test(text)) tips.push(`try <i>${esc(text)}*</i> for words beginning with it`);
-    if (where !== 'all') tips.push('search the Whole Bible');
+    if (/^[A-Za-z]+$/.test(text)) tips.push(`search for <i>${esc(text)}*</i> to include words that begin with it`);
+    if (where !== 'all') tips.push('search the whole Bible');
     const say = tips.length > 2 ? tips.slice(0, -1).join(', ') + ', or ' + tips[tips.length - 1] : tips.join(', or ');
     res.innerHTML = heads + open + `<p class="count msg warn">No verses contain “${esc(text.replace(/^"(.*)"$/, '$1'))}”${where !== 'all' ? ` in ${esc(inName(where))}` : ''}. ${say}.</p>`;
     return;
